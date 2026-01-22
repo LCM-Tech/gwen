@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>LC Memorys | Pink Illusionist</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- ICONOS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- ESTILOS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="main-wrapper">
+    <div class="glass-card">
+
+        <header>
+            <div class="profile-container">
+                <!-- 🔥 AQUÍ VA TU IMAGEN -->
+                <img src="kopkl.png" class="profile-pic">
+                <span class="status-badge">Magic On</span>
+            </div>
+
+            <h1>Nami Luvx</h1>
+            <p class="tagline">LC Memorys — Pink Edition</p>
+        </header>
+
+        <!-- BOTÓN CONTACTO -->
+        <a href="contacto.vcf" class="main-button" download>
+            <i class="fas fa-heart"></i> GUARDAR CONTACTO
+        </a>
+
+        <!-- LINKS -->
+        <div class="links-grid">
+
+            <a class="link-item" target="_blank"
+               href="https://wa.me/525566242665?text=Hola%20quiero%20mi%20tarjeta%20NFC">
+                <div class="icon-box whatsapp"><i class="fab fa-whatsapp"></i></div>
+                <div class="link-info">
+                    <h3>WhatsApp</h3>
+                    <p>Contacto directo</p>
+                </div>
+            </a>
+
+            <a class="link-item" target="_blank"
+               href="https://www.instagram.com/nami.luvx">
+                <div class="icon-box instagram"><i class="fab fa-instagram"></i></div>
+                <div class="link-info">
+                    <h3>Instagram</h3>
+                    <p>@nami.luvx</p>
+                </div>
+            </a>
+
+            <button class="link-item premium-pink" onclick="toggleCatalog()">
+                <div class="icon-box pink"><i class="fas fa-wand-sparkles"></i></div>
+                <div class="link-info">
+                    <h3>Catálogo</h3>
+                    <p>Planes y promociones</p>
+                </div>
+            </button>
+
+        </div>
+
+        <footer>LC MEMORYS </footer>
+    </div>
+</div>
+
+<!-- MODAL CATÁLOGO -->
+<div id="catalogModal" class="modal">
+    <div class="modal-content">
+
+        <span class="close" onclick="toggleCatalog()">&times;</span>
+        <h2 class="pink-text">Catálogo de Planes</h2>
+
+        <!-- PLAN NFC -->
+        <div class="service-card">
+            <h4>Plan Básico NFC</h4>
+            <p class="price">$250 MXN · pago único</p>
+            <ul>
+                <li>Tarjeta física NFC</li>
+                <li>Página activa permanente sin Modificación o Actualización</li>
+                <li>WhatsApp e Instagram</li>
+                <li>Sin mensualidad</li>
+            </ul>
+            <button onclick="sendPlan('Plan Básico NFC $250')">Encargar</button>
+        </div>
+
+        <!-- PLAN MENSUAL 49 -->
+        <div class="service-card highlight">
+            <h4>Plan Mensual Básico</h4>
+            <p class="price">
+                <span class="old">$79</span>
+                <span class="new">$49 / mes</span>
+            </p>
+            <p class="promo">Precio promocional de lanzamiento</p>
+            <ul>
+                <li>Mantenimiento activo</li>
+                <li>Actualización de datos</li>
+                <li>Cambios de links</li>
+                <li>Soporte básico</li>
+            </ul>
+            <button onclick="sendPlan('Plan Mensual Básico $49')">Quiero este</button>
+        </div>
+
+        <!-- PLAN PRO -->
+        <div class="service-card">
+            <h4>Plan Mensual PRO</h4>
+            <p class="price">
+                <span class="old">$129</span>
+                <span class="new">$89 / mes</span>
+            </p>
+            <p class="promo">Precio promocional de lanzamiento</p>
+            <ul>
+                <li>Todo el plan básico</li>
+                <li>Cambios de diseño</li>
+                <li>Colores personalizados</li>
+                <li>Galería de imágenes</li>
+                <li>Analíticas NFC</li>
+                <li>Soporte prioritario</li>
+            </ul>
+            <button onclick="sendPlan('Plan Mensual PRO $89')">Quiero PRO</button>
+        </div>
+
+        <button class="main-button" onclick="toggleCatalog()">Volver</button>
+    </div>
+</div>
+
+<script>
+function toggleCatalog() {
+    const modal = document.getElementById("catalogModal");
+    modal.style.display = modal.style.display === "flex" ? "none" : "flex";
+}
+
+function sendPlan(plan) {
+    const msg = `Hola, me interesa el ${plan} 💖`;
+    window.open(`https://wa.me/525566242665?text=${encodeURIComponent(msg)}`);
+}
+</script>
+
+</body>
+</html>
